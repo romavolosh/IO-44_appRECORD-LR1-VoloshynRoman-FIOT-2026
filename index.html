@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Звіт ЛР №1 — Теги та атрибути HTML-документа</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #222; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; border-radius: 6px; font-size: 0.9rem; }
+    img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+    .shot { margin: 1rem 0; }
+    .todo { background: #fff6d6; border-left: 4px solid #e0b000; padding: 0.5rem 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Звіт з лабораторної роботи №1</h1>
+  <p><strong>Тема:</strong> Теги та атрибути HTML-документа. Структурна розмітка. Git, GitHub. Робота з репозиторіями. Опис логіки власного WEB-застосунку.</p>
+  <p><strong>Студент:</strong> Волошин Роман Ігорович, ІО-44, ФІОТ, 2026.</p>
+
+  <h2>1. Тема, мета, місце розташування</h2>
+  <p><strong>Мета:</strong> набути практичних навичок роботи з GitHub, репозиторіями, HTML-документом, таблицями, зображеннями, посиланнями, списками та формами; створити шаблон звітного HTML-документа.</p>
+  <ul>
+    <li>Репозиторій власного WEB-застосунку: <a href="https://github.com/romavolosh/web-fe">github.com/romavolosh/web-fe</a></li>
+    <li>Жива сторінка власного WEB-застосунку: <a href="https://romavolosh.github.io/web-fe/">romavolosh.github.io/web-fe</a></li>
+    <li>Репозиторій звітного HTML-документа: <a href="https://github.com/romavolosh/IO-44_appRECORD-LR1-VoloshynRoman-FIOT-2026">IO-44_appRECORD-LR1-VoloshynRoman-FIOT-2026</a></li>
+    <li>Жива сторінка звітного HTML-документа: <a href="https://romavolosh.github.io/IO-44_appRECORD-LR1-VoloshynRoman-FIOT-2026/">romavolosh.github.io/IO-44_appRECORD-LR1-VoloshynRoman-FIOT-2026</a></li>
+  </ul>
+
+  <h2>2. Опис предметного середовища</h2>
+  <p>Предметна галузь — <strong>«Полиця»</strong>: дошка обміну підручниками гуртожитку №7 КПІ. Студент виставляє книгу, яку вже склав, інший студент бере її до сесії і повертає. Гроші між користувачами не передаються.</p>
+  <p><strong>Бізнес-логіка (сценарій):</strong></p>
+  <ol>
+    <li>Студент реєструється і залишає заявку на книгу з полиці (ім’я, група, книга, дата повернення).</li>
+    <li>Власник книги підтверджує заявку.</li>
+    <li>Студент бере книгу і повертає її до вказаної дати.</li>
+    <li>Обмін безкоштовний; одна людина тримає не більше двох книг одночасно; загублену книгу потрібно замінити такою самою.</li>
+  </ol>
+  <p><strong>Функціональні вимоги:</strong> каталог книг на полиці, таблиця видачі, форма заявки, правила користування, вхід у систему.</p>
+  <p><strong>Нефункціональні вимоги:</strong> адаптивність (мобільна навігація), доступність форм, відсутність серверної частини (статичний сайт).</p>
+
+  <h2>3. Структура головної сторінки</h2>
+  <ul>
+    <li>Шапка із логотипом і навігаційним меню;</li>
+    <li>Героїчний блок із заголовком і зображенням полиці;</li>
+    <li>Каталог книг (картки);</li>
+    <li>Таблиця видачі;</li>
+    <li>Правила полиці (нумерований і маркований списки);</li>
+    <li>Форма заявки;</li>
+    <li>Підвал із посиланням на опис предметної галузі.</li>
+  </ul>
+
+  <h2>4. Таблиця</h2>
+  <p><strong>HTML-код фрагмента таблиці (з index.html):</strong></p>
+<pre>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Книга&lt;/th&gt;
+      &lt;th&gt;Предмет&lt;/th&gt;
+      &lt;th&gt;Стан&lt;/th&gt;
+      &lt;th&gt;До якої дати&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Дискретна математика&lt;/td&gt;
+      &lt;td&gt;ДМ&lt;/td&gt;
+      &lt;td&gt;задовільний&lt;/td&gt;
+      &lt;td&gt;20.06.2027&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+  <div class="shot">
+    <p><strong>Скріншот таблиці:</strong></p>
+    <img src="img/table.png" alt="Скріншот таблиці видачі">
+  </div>
+  <p><strong>Теорія.</strong> Таблиця описується тегом <code>&lt;table&gt;</code>. Рядки задаються тегом <code>&lt;tr&gt;</code>, заголовки комірок — <code>&lt;th&gt;</code>, звичайні комірки — <code>&lt;td&gt;</code>. Групи рядків позначають <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>; підпис — <code>&lt;caption&gt;</code>. Атрибути: <code>colspan</code> і <code>rowspan</code> об’єднують комірки за шириною і висотою; <code>scope</code> (<code>col</code>, <code>row</code>) задає, для якого рядка чи стовпця призначений заголовок.</p>
+
+  <h2>5. Зображення</h2>
+  <p><strong>HTML-код (з index.html):</strong></p>
+<pre>&lt;img src="img/shelf.svg" width="360" height="240"
+     alt="Три книги на полиці: математика, мережі, бази даних"&gt;</pre>
+  <div class="shot">
+    <p><strong>Скріншот зображення:</strong></p>
+    <img src="img/image.png" alt="Скріншот зображення на сторінці">
+  </div>
+  <p><strong>Теорія.</strong> Тег <code>&lt;img&gt;</code> не має закриваючого тега. Обов’язковий атрибут — <code>src</code> (шлях до файлу). <code>alt</code> — текстова альтернатива для зчитувачів екрана і на випадок помилки завантаження. <code>width</code> і <code>height</code> задають розміри і зменшують зсув сторінки під час завантаження. Атрибут <code>loading="lazy"</code> відкладає завантаження зображення.</p>
+
+  <h2>6. Списки</h2>
+<pre>&lt;ol&gt;
+  &lt;li&gt;Береш книгу лише після того, як власник підтвердив заявку.&lt;/li&gt;
+  &lt;li&gt;Повертаєш до дати в картці.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Обмін безкоштовний.&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  <div class="shot">
+    <p><strong>Скріншот списків:</strong></p>
+    <img src="img/lists.png" alt="Скріншот списків">
+  </div>
+  <p><strong>Теорія.</strong> <code>&lt;ol&gt;</code> — нумерований список, <code>&lt;ul&gt;</code> — маркований, елементи — <code>&lt;li&gt;</code>. Атрибути <code>&lt;ol&gt;</code>: <code>start</code> (початкове число), <code>reversed</code> (зворотний порядок), <code>type</code> (<code>1</code>, <code>a</code>, <code>I</code>). Списки можна вкладати один в одного.</p>
+
+  <h2>7. Посилання та форма</h2>
+<pre>&lt;a href="about.html"&gt;Опис предметної галузі&lt;/a&gt;
+&lt;a href="https://github.com/romavolosh/web-fe" target="_blank" rel="noopener"&gt;GitHub&lt;/a&gt;</pre>
+  <p><strong>Теорія.</strong> <code>&lt;a&gt;</code> створює гіперпосилання; <code>href</code> — адреса, <code>target="_blank"</code> відкриває у новій вкладці, <code>rel="noopener"</code> — безпека під час відкриття. Форма <code>&lt;form&gt;</code> містить поля <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code> і кнопку <code>&lt;button&gt;</code>.</p>
+
+  <h2>8. Висновки</h2>
+  <p>У ході роботи створено репозиторій власного застосунку, оформлено головну сторінку з таблицею, зображенням, списками, посиланнями і формою, опубліковано живі сторінки через GitHub Pages та описано предметну галузь і бізнес-логіку.</p>
+
+  <h2>9. Контрольні питання</h2>
+  <ol>
+    <li>Яка структура HTML-документа?</li>
+    <li>Дати визначення тега.</li>
+    <li>Які теги використовуються при роботі з таблицями?</li>
+    <li>Які теги використовуються при роботі із зображеннями?</li>
+    <li>Які теги використовуються при роботі зі списками?</li>
+    <li>Перелічити засоби опису таблиць в HTML.</li>
+  </ol>
+
+  <h2>Список літератури</h2>
+  <ol>
+    <li>HTML Підручник. w3schools.com (українською). https://w3schoolsua.github.io/html/index.html</li>
+    <li>HTML. Мова для створення веб-сторінок. https://w3schoolsua.github.io/index.html</li>
+    <li>HTML Довідник тегів. https://w3schoolsua.github.io/tags/index.html</li>
+    <li>HTML Tutorial (English). https://w3schoolsua.github.io/html/index_en.html</li>
+    <li>Довідник HTML тегів. https://html-css.co.ua/dovidnuk-html-tags/</li>
+  </ol>
+
+  <!-- Скріншоти: покласти файли table.png, image.png, lists.png у папку img/ -->
+</body>
+</html>
